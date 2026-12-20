@@ -1,0 +1,10 @@
+# Project
+/build/
+
+# Rojo
+/sourcemap.json
+
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

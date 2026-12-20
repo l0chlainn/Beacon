@@ -1,0 +1,7 @@
+{
+	"recommendations": [
+		"editorconfig.editorconfig",
+		"johnnymorganz.luau-lsp",
+		"tamasfe.even-better-toml"
+	]
+}

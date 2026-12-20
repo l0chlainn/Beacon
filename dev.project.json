@@ -1,0 +1,23 @@
+{
+	"emitLegacyScripts": false,
+	"name": "Beacon (Development)",
+	"tree": {
+		"$className": "DataModel",
+
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+
+			"Packages": {
+				"$className": "Folder",
+
+				"Beacon": {
+					"$path": "src"
+				}
+			},
+
+			"Tests": {
+				"$path": "tests"
+			}
+		}
+	}
+}
