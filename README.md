@@ -53,11 +53,11 @@ Builds will be exported to the build directory, which will be created by the scr
 To build the package for distribution in .rbxmx format, use:
 
 ```bash
-./scripts/build-package.sh
+sh scripts/build-package.sh
 ```
 
 To build the dev place for testing in .rbxlx format, use:
 
 ```bash
-./scripts/build-dev.sh
+sh scripts/build-dev.sh
 ```
