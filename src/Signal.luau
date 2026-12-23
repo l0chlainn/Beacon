@@ -79,6 +79,13 @@ do
 	Metatable.__metatable = Metatable
 
 	function Metatable.connect(self: Signal<...any>, listener: Listener<...any>): Connection<...any>
+		if not Signal.is(self) then
+			error(`invalid argument #1 to 'connect' (Signal expected, got {typeof(self)})`, 2)
+		end
+		if typeof(listener) ~= "function" then
+			error(`invalid argument #2 to 'connect' (function expected, got {typeof(listener)})`, 2)
+		end
+
 		const connection = Connection.new(self, listener)
 		const head = self._head
 		if head then
@@ -91,6 +98,13 @@ do
 	end
 
 	function Metatable.once(self: Signal<...any>, listener: Listener<...any>): Connection<...any>
+		if not Signal.is(self) then
+			error(`invalid argument #1 to 'once' (Signal expected, got {typeof(self)})`, 2)
+		end
+		if typeof(listener) ~= "function" then
+			error(`invalid argument #2 to 'once' (function expected, got {typeof(listener)})`, 2)
+		end
+
 		local connection: Connection<...any>
 		connection = self:connect(function(...: unknown): ()
 			connection:disconnect()
@@ -101,6 +115,10 @@ do
 	end
 
 	function Metatable.wait(self: Signal<...any>): ...any
+		if not Signal.is(self) then
+			error(`invalid argument #1 to 'wait' (Signal expected, got {typeof(self)})`, 2)
+		end
+
 		const thread = coroutine.running()
 		local connection: Connection<...any>
 		connection = self:connect(function(...: any): ()
@@ -114,6 +132,10 @@ do
 	end
 
 	function Metatable.fire(self: Signal<...any>, ...: any): ()
+		if not Signal.is(self) then
+			error(`invalid argument #1 to 'fire' (Signal expected, got {typeof(self)})`, 2)
+		end
+
 		const head = self._head
 		if head then
 			task.defer(dispatch, head, ...)

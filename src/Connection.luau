@@ -38,6 +38,13 @@ do
 	end
 
 	function Connection.new<T...>(list: List<T...>, listener: Listener<T...>): Connection<T...>
+		if typeof(list) ~= "table" then
+			error(`invalid argument #1 to 'new' (table expected, got {typeof(list)})`, 2)
+		end
+		if typeof(listener) ~= "function" then
+			error(`invalid argument #2 to 'new' (function expected, got {typeof(listener)})`, 2)
+		end
+
 		const self: Struct<T...> = {
 			_isConnected = true,
 
@@ -60,10 +67,18 @@ do
 	Metatable.__metatable = Metatable
 
 	function Metatable.isConnected(self: Connection<...any>): boolean
+		if not Connection.is(self) then
+			error(`invalid argument #1 to 'isConnected' (Connection expected, got {typeof(self)})`, 2)
+		end
+
 		return self._isConnected
 	end
 
 	function Metatable.disconnect(self: Connection<...any>): ()
+		if not Connection.is(self) then
+			error(`invalid argument #1 to 'disconnect' (Connection expected, got {typeof(self)})`, 2)
+		end
+
 		if not self._isConnected then
 			return
 		end
