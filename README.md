@@ -2,6 +2,7 @@
 A Roblox Luau Signal implementation, using deferred signaling behaviour with type support.
 
 ## API
+Below is a small example of how to use the package.
 
 ```luau
 -- Import the package.
@@ -45,19 +46,35 @@ end)
 const param1, param2 = signal:wait()
 ```
 
-## Build
-Builds are made standardised via bash scripts, found in the scripts directory.
+## Setup
+Set up the repo with the following steps.
 
-Builds will be exported to the build directory, which will be created by the script if it does not already exist.
-
-To build the package for distribution in .rbxmx format, use:
+Start by cloning the git repo.
 
 ```bash
-sh scripts/build-package.sh
+git clone https://github.com/l0chlainn/Beacon.git
 ```
 
-To build the dev place for testing in .rbxlx format, use:
+Using Rokit as a toolchain manager, install the required repo tools.
 
 ```bash
-sh scripts/build-dev.sh
+rokit install
+```
+
+## Build
+Build the repo with the following steps.
+
+It's recommended to use a dedicated build directory.
+```bash
+mkdir build/
+```
+
+Build for distribution directly to Roblox Studio.
+```bash
+rojo build package.project.json -o build/Beacon.rbxmx
+```
+
+Build for testing inside Roblox Studio.
+```bash
+rojo build dev.project.json -o build/Beacon.rbxmlx
 ```
